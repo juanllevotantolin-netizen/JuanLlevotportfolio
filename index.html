@@ -92,10 +92,11 @@
           class="video-portada"
           id="video-portada"
           autoplay
+          preload="auto"
           muted
           loop
           playsinline
-          poster="./IMG/camara.jpeg"
+         
           aria-label="Vídeo de presentación del portfolio. Pulsa para verlo a pantalla completa."
           tabindex="0"
         >
@@ -356,6 +357,12 @@ A continuación explayo mis cualidades y enseño mis trabajos.
        */
       const videoPortada = document.getElementById("video-portada");
       const botonVideo = document.getElementById("abrir-video");
+      videoPortada.muted = true;
+videoPortada.playsInline = true;
+
+videoPortada.play().catch(() => {
+  console.log("El navegador necesita iniciar el vídeo manualmente.");
+});
 
       function abrirPantallaCompleta() {
         if (videoPortada.requestFullscreen) {
